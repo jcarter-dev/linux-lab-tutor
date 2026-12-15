@@ -1,0 +1,11 @@
+(function(root){
+const lessons=[
+{title:"File permissions",prompt:"A teammate can read a file but cannot run it. Inspect its permissions without changing them.",options:["ls -l report.sh","chmod +x report.sh","cat report.sh"],answer:0,why:"ls -l reports the existing mode. The permission fields identify the owner, group and other rights. Inspect before making any change.",example:"-rw-r--r-- 1 student lab 680 Jun  7 10:30 report.sh",match:/^[dlsbcps-][rwxstST-]{9}\s/},
+{title:"Disk space",prompt:"Find out whether a mounted filesystem is nearly full.",options:["du -sh .","free -h","df -h"],answer:2,why:"df -h reports space by mounted filesystem. du estimates usage for files or folders, and free reports memory.",example:"Filesystem Size Used Avail Use% Mounted on\n/dev/sda2 80G 76G 4G 95% /",match:/\bUse%\b|\d+%\s+\//},
+{title:"Service state",prompt:"On a systemd machine, inspect a service without starting or restarting it.",options:["systemctl restart example.service","systemctl status example.service","journalctl --rotate"],answer:1,why:"systemctl status reads the service state and shows recent logs when permitted. Look at Loaded and Active separately; enabled at boot does not mean currently running.",example:"Loaded: loaded (/etc/systemd/system/example.service; enabled)\nActive: failed (Result: exit-code)",match:/^\s*(Loaded|Active):/m},
+{title:"Path basics",prompt:"Print the absolute path of your current working directory.",options:["ls -a","cd ..","pwd"],answer:2,why:"pwd prints the current directory without changing it. cd .. moves to the parent and ls -a lists directory entries.",example:"/home/student/labs",match:/^\/[^\n]*$/}
+];
+function check(i,choice){const t=lessons[i];return !t||!t.options.includes(choice)?"Choose one of the listed commands.":(choice===t.options[t.answer]?"Correct. ":"Not quite. Try "+t.options[t.answer]+". ")+t.why;}
+function inspect(i,s){const t=lessons[i];s=String(s).trim();if(!t||!s)return "Paste output or load the example.";if(s.length>100000)return "Paste a smaller excerpt.";return (t.match.test(s)?"Looks like the expected output format. ":"This doesn’t look like the sample format. ")+t.why+" This checks the format, not your system state.";}
+const api={lessons,check,inspect};if(typeof module!=="undefined")module.exports=api;else root.lab=api;
+})(globalThis);
