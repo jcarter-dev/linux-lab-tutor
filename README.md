@@ -10,6 +10,12 @@ Practice reading the output of Linux commands for permissions, disk space, servi
 2. Select **Load sample** or paste your own command output.
 3. Select **Inspect output** to see what the tutor recognized and what to check next.
 
+## A look at the lab
+
+The green terminal layout puts the command choice and output side by side on desktop. They stack on phones. Higher-contrast mode drops the background grid, and there are no animations.
+
+[Desktop screenshot](docs/images/linux-interface-desktop.webp) · [Phone screenshot](docs/images/linux-interface-mobile.webp)
+
 ## Run offline
 
 Download and unzip the repository, then open `index.html` in a modern browser. Keep the files together. No build, account, or network required.
