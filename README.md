@@ -2,7 +2,7 @@
 
 **[Try the live demo](https://jcarter-dev.github.io/linux-lab-tutor/)** · [Back to the portfolio](https://github.com/jcarter-dev)
 
-Four interactive labs cover permissions, filesystem capacity, systemd service state, and paths. Choose the read-only command, then compare your own pasted output to the expected shape. The app cannot execute commands and does not determine whether your system is healthy. systemd is necessary for the real service-status command, not for the browser lab.
+Practice reading the output of Linux commands for permissions, disk space, service status, and paths. Try the samples first or paste output from your own terminal. The browser lab doesn’t run commands or need systemd.
 
 ## Try a lab
 
