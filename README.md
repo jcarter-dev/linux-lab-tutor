@@ -8,7 +8,7 @@ Practice reading the output of Linux commands for permissions, disk space, servi
 
 1. Pick a lab and choose the command you would use.
 2. Select **Load sample** or paste your own command output.
-3. Select **Inspect output** to see what the tutor recognized and what to check next.
+3. Select **Inspect output** to see what the tutor recognized and what to check next. Editing the output or changing a checked command clears the previous result until you inspect or check again.
 
 ## A look at the lab
 
